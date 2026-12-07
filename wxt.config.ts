@@ -37,7 +37,10 @@ export default defineConfig({
 		return {
 			plugins: [
 				tailwindcss(),
-				// https://github.com/SardineFish/monaco-pyright-lsp/issues/8
+
+				// don't bundle pyright worker (20 MB) and clangd worker(80 MB)
+				// Sideload them from CDN
+
 				replace({
 					include: '**/monaco-pyright-lsp/**/client.js',
 					preventAssignment: true,
@@ -45,11 +48,21 @@ export default defineConfig({
 						'new URL("./worker.js", import.meta.url)': '""',
 					},
 				}),
+
+				replace({
+					include: '**/@algoproclub/clangd-wasm/**/browser.js',
+					preventAssignment: true,
+					values: {
+						'new URL("./clangd.shared-worker.js", import.meta.url)':
+							'window.clangdWorkerUrl',
+					},
+				}),
 				...(isProd ? [removeConsole({ includes: ['log'] })] : []),
 			],
 		}
 	},
 	webExt: {
+		chromiumArgs: ['--remote-debugging-port=9222'],
 		chromiumProfile: resolve('.wxt/chrome-data'),
 		keepProfileChanges: true,
 		startUrls: ['leetcode.com/problems/two-sum'],
