@@ -7,6 +7,7 @@ declare global {
 		monaco: {
 			editor: typeof editor
 		}
+		clangdWorkerUrl: string
 	}
 }
 
