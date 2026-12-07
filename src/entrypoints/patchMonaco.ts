@@ -1,8 +1,10 @@
+import { wireClangdModel } from '@/utils/clangd'
 import { wirePyrightModel } from '@/utils/pyright'
 import elementReady from 'element-ready'
 
 const OPTIONS = {
 	quickSuggestions: { other: true },
+	suggestOnTriggerCharacters: true,
 	selectionHighlight: true,
 	bracketPairColorization: { enabled: true },
 	wordBasedSuggestions: 'allDocuments',
@@ -22,6 +24,10 @@ export default defineUnlistedScript(async () => {
 
 		if (language === 'python3') {
 			wirePyrightModel(editor, model)
+		}
+
+		if (language === 'cpp') {
+			wireClangdModel(editor, model)
 		}
 	}
 })
