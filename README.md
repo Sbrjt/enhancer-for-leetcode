@@ -24,7 +24,7 @@
 
 - Problem difficulty rating
 - Format on run
-- Enable autocomplete (partial)
+- Enable autocomplete
 - Copy code button
 - Return dislike button
 - Video solutions by neetcode and striver

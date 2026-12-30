@@ -1,15 +1,21 @@
 // AI generated code
 
+import type { editor as MonacoEditor } from 'monaco-editor'
 import { MonacoPyrightProvider } from 'monaco-pyright-lsp'
 import { fetchPyrightWorker } from './apis'
 
-export async function wirePyrightModel(editor: any, model: any) {
+export async function wirePyrightModel(
+	editor: MonacoEditor.ICodeEditor,
+	model: MonacoEditor.ITextModel,
+) {
 	try {
 		// Pyright expects 'python', while LeetCode uses 'python3'
 		window.monaco.editor.setModelLanguage(model, 'python')
 
 		const provider = await createProvider()
-		await provider.setupDiagnostics(editor)
+		await provider.setupDiagnostics(
+			editor as MonacoEditor.IStandaloneCodeEditor,
+		)
 
 		// Sync existing editor content
 		await provider.lspClient.updateDocVersion(model.getValue())
@@ -93,10 +99,3 @@ class TreeNode:
     ) -> None: ...
 `,
 }
-
-/* 
-Pyright is a language server for Python. 
-It provides language features such as autocomplete and diagnostics (errors and warnings shown as squiggly underlines)
-Here, Pyright runs inside a Web Worker (This is to prevent it from blocking the main thread)
-It's connected to Monaco Editor using monaco-pyright-lsp (LSP = Language Server Protocol)
-*/

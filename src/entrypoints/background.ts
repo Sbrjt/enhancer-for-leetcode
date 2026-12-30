@@ -19,5 +19,10 @@ export default defineBackground(() => {
 		if (details.reason === 'update') {
 			await openWhatsNew()
 		}
+
+		// temporary
+		browser.storage.sync.set({
+			companyQuestions: true,
+		})
 	})
 })

@@ -1,9 +1,9 @@
 {
 	"name": "Enhancer for Leetcode",
-	"description": "A browser extension to improve the LeetCode experience",
+	"description": "Enhances Leetcode with autocomplete, difficulty ratings, video solutions, restored dislikes and more",
 	"version": "0.0.0-dev",
 	"type": "module",
-	"homepage": "https://github.com/Sbrjt/leetcode-enhancer",
+	"homepage": "https://github.com/Sbrjt/enhancer-for-leetcode",
 	"scripts": {
 		"dev": "wxt --level log",
 		"dev:firefox": "wxt -b firefox --level log --mv3",
