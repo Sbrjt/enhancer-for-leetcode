@@ -211,4 +211,13 @@ export async function fetchPyrightWorker() {
 	return URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))
 }
 
+/**
+ * Blob URL of a module worker that imports clangd's worker from jsDelivr.
+ * jsDelivr's +esm build makes the worker's asset URLs absolute, so wasm/headers also load from the CDN
+ */
+export function getClangdWorkerUrl() {
+	const src = `import 'https://cdn.jsdelivr.net/npm/@algoproclub/clangd-wasm@0.2.0/lib/clangd.shared-worker.js/+esm'`
+	return URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))
+}
+
 // TODO: cache the apis!
