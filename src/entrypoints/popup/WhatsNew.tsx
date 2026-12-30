@@ -24,7 +24,7 @@ function WhatsNew() {
 			</div> */}
 
 			<a
-				href='https://github.com/Sbrjt/leetcode-enhancer/releases/'
+				href='https://github.com/Sbrjt/enhancer-for-leetcode/releases/'
 				target='blank'
 				className='text-center text-2xl font-bold decoration-pink-500/30
 					underline-offset-8 hover:underline'

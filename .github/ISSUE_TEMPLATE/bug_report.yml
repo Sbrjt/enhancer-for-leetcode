@@ -19,6 +19,7 @@ body:
         - What did you expect to happen instead?
 
   - type: textarea
+    id: debug-logs
     attributes:
       label: Debug logs
       placeholder: |
