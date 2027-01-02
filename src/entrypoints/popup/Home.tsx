@@ -1,15 +1,16 @@
 import pkg from '@/../package.json'
 import { Switch } from '@/components/ui/switch'
-import { getDebugInfo } from '@/utils/lib'
 import { reloadTabs } from '@/utils/rpc'
+import useBugReportUrl from '@/utils/useBugReport'
 import { useFeatureEnabled } from '@/utils/useStore'
 import {
+	LuBug,
 	LuChevronRight,
 	LuGithub,
 	LuSettings,
 	LuStar,
-	LuTerminal,
 } from 'react-icons/lu'
+import { TbBrandDiscord } from 'react-icons/tb'
 import { browser } from 'wxt/browser'
 
 function App() {
@@ -89,21 +90,19 @@ function BMC() {
 }
 
 function Pills() {
+	const bugReportUrl = useBugReportUrl()
+
 	return (
-		<div className='mt-1 flex flex-wrap justify-center gap-2'>
+		<div className='mt-1 flex w-full flex-wrap justify-between'>
 			<a href={pkg.homepage} target='_blank' className='pill'>
-				<LuGithub size={12} />
+				<LuGithub size={11} />
 				GitHub
 			</a>
 
-			{/* <a
-				href={`${pkg.homepage}/issues/new`}
-				target='_blank'
-				className='pill'
-			>
-				<LuMessageSquareWarning size={12} />
-				Report Issue
-			</a> */}
+			<a href={bugReportUrl} target='_blank' className='pill'>
+				<LuBug size={11} />
+				Bug
+			</a>
 
 			<a
 				href={
@@ -114,20 +113,14 @@ function Pills() {
 				target='_blank'
 				className='pill'
 			>
-				<LuStar size={12} />
-				Rate Me
+				<LuStar size={11} />
+				Rate
 			</a>
 
-			<button
-				onClick={async () => {
-					const info = await getDebugInfo()
-					navigator.clipboard.writeText(JSON.stringify(info, null, 2))
-				}}
-				className='pill'
-			>
-				<LuTerminal size={12} />
-				Copy Logs
-			</button>
+			<a href={pkg.links.discord} target='_blank' className='pill'>
+				<TbBrandDiscord size={11} />
+				Discord
+			</a>
 		</div>
 	)
 }
