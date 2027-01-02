@@ -15,7 +15,7 @@
     <a href="https://github.com/Sbrjt/leetcode-enhancer/releases/latest">
         <img src="https://img.shields.io/github/v/release/Sbrjt/leetcode-enhancer.svg?color=blue"></a>
     <a href="https://wxt.dev">
-        <img src="https://img.shields.io/badge/Built with-WXT-blue?logo=wxt&logoColor=white"></a>
+        <img src="https://img.shields.io/badge/Built with-WXT-blue"></a>
     <a href="https://github.com/Sbrjt/leetcode-enhancer/actions/workflows/cron.yml">
         <img src="https://github.com/Sbrjt/leetcode-enhancer/actions/workflows/cron.yml/badge.svg"></a>
 </div>
@@ -24,7 +24,7 @@
 
 - Problem difficulty rating
 - Format on run
-- Enable autocomplete
+- Smart autocomplete
 - Copy code button
 - Return dislike button
 - Video solutions by neetcode and striver
